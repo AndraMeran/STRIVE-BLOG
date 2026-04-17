@@ -13,6 +13,7 @@ import passport from 'passport'
 dotenv.config()
 connect()
 const app = express()
+const PORT = process.env.PORT || 3000
 
 app.use(cors())//collegare il backend al frontend abilita il backend a connessioni da tutti
 
@@ -21,6 +22,7 @@ app.get('/', (request, response) => {
     response.status(200).json({ message: 'ciao mondo' })
 })
 passport.use(googleStrategy)
+app.use(passport.initialize())
 app.use('/authors', authorRouter)
 app.use('/blogPosts', blogPostRouter)
 app.use('/', commentRouter)

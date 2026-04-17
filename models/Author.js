@@ -11,7 +11,11 @@ const AuthorSchema = new mongoose.Schema({
     },
     birthDate: String,
     avatar: String,
-    password: String
+    password: String,
+    isAdmin: {
+        type: Boolean,
+        default: false
+    }
 
 })
 // AuthorSchema.pre('save', async function () {//prima di fare save deve eseguire la funzione di sotto, di generare un salt e poi sovvracrivere il campo hash

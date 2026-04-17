@@ -4,8 +4,8 @@ const CommentSchema = new mongoose.Schema({
     text: {
         type: String,
         required: true,
-        minlenght: 1,
-        maxlenght: 300
+        minlength: 1,
+        maxlength: 300
     },
     author: String,
 }, {
@@ -23,8 +23,8 @@ const BlogPostSchema = new mongoose.Schema({
     author: String,
     content: String,
     comments: [CommentSchema]
-
 })
+
 const BlogPost = mongoose.model('BlogPost', BlogPostSchema)
 
 export default BlogPost
