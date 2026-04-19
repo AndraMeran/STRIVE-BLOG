@@ -66,7 +66,9 @@ export async function create(req, res) {
                 message: 'Invalid BlogPost Id'
             })
         }
-        const { text, author } = req.body
+
+        const { text } = req.body
+        const author = `${req.authUser.name} ${req.authUser.surname}`
         const post = await BlogPost.findById(blogPostId)
         if (!post) {
             return res.status(404).json({
@@ -122,18 +124,22 @@ export async function elimina(req, res) {
 export async function update(req, res) {
     try {
         const { blogPostId, id } = req.params
-        const { text, author } = req.body
+        const { text } = req.body
+
         if (!mongoose.Types.ObjectId.isValid(blogPostId)) {
             return res.status(400).json({
                 message: 'Invalid Comment Id'
             })
         }
+
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({
                 message: 'Invalid comment Id'
             })
         }
+
         const blogPost = await BlogPost.findById(blogPostId)
+
         if (!blogPost) {
             return res.status(404).json({
                 message: 'BlogPost Not Found'
@@ -141,14 +147,17 @@ export async function update(req, res) {
         }
 
         const comment = blogPost.comments.id(id)
+
         if (!comment) {
             return res.status(404).json({
                 message: 'Comment Not Found'
             })
         }
+
         comment.text = text
-        comment.author = author
+
         await blogPost.save()
+
         res.status(200).json(comment)
 
     } catch (error) {

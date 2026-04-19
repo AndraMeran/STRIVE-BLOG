@@ -4,17 +4,12 @@ import { authentication } from '../middleware/authentication.js'
 import { adminOnly } from '../middleware/adminOnly.js'
 
 const commentRouter = express.Router()
-// commentRouter.get('/', findAll)
-// commentRouter.get('/:id', findById)
-// commentRouter.post('/', create)
-// commentRouter.delete('/:id', elimina)
-// commentRouter.put('/:id', update)
 
 commentRouter.get('/posts/:blogPostId/comments', findAll)
-commentRouter.post('/posts/:blogPostId/comments', create)
+commentRouter.post('/posts/:blogPostId/comments', authentication, create)
 commentRouter.get('/posts/:blogPostId/comments/:id', findById)
 commentRouter.delete('/posts/:blogPostId/comments/:id', authentication, adminOnly, elimina)
-commentRouter.put('/posts/:blogPostId/comments/:id', update)
+commentRouter.put('/posts/:blogPostId/comments/:id', authentication, adminOnly, update)
 
 export default commentRouter
 
