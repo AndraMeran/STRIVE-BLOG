@@ -1,14 +1,24 @@
 import mongoose from "mongoose"
 import BlogPost from "../models/BlogPost.js"
 
+
 export async function findAll(req, res) {
     try {
         const page = parseInt(req.query.page) || 1
         const limit = 6
+        const search = req.query.search || ""
 
-        const totalPosts = await BlogPost.countDocuments()
+        const query = {
+            $or: [
+                { title: { $regex: search, $options: "i" } },
+                { category: { $regex: search, $options: "i" } },
+                { content: { $regex: search, $options: "i" } }
+            ]
+        }
 
-        const blogPosts = await BlogPost.find()
+        const totalPosts = await BlogPost.countDocuments(query)
+
+        const blogPosts = await BlogPost.find(query)
             .skip((page - 1) * limit)
             .limit(limit)
 
@@ -19,7 +29,6 @@ export async function findAll(req, res) {
             postsPerPage: limit,
             blogPosts
         })
-
     } catch (error) {
         res.status(500).json({
             message: error.message

@@ -39,7 +39,8 @@ export async function register(req, res) {
         const token = jwt.sign(
             {
                 id: author._id,
-                email: author.email
+                email: author.email,
+                  isAdmin: author.isAdmin
             },
             process.env.JWT_SECRET,
             {
@@ -67,7 +68,8 @@ export async function register(req, res) {
 
         return res.status(201).json({
             message: 'Registrazione completata',
-            token
+            token,
+             isAdmin: author.isAdmin
         })
 
     } catch (error) {
@@ -112,7 +114,8 @@ export async function login(req, res) {
         const token = jwt.sign(
             {
                 id: author._id,
-                email: author.email
+                email: author.email,
+                 isAdmin: author.isAdmin
             },
             process.env.JWT_SECRET,
             {
@@ -122,7 +125,8 @@ export async function login(req, res) {
 
         return res.status(200).json({
             message: 'Login effettuato',
-            token
+            token,
+             isAdmin: author.isAdmin
         })
 
     } catch (error) {
@@ -131,8 +135,33 @@ export async function login(req, res) {
         })
     }
 }
-export async function googleCallback(req, res) {
+// export async function googleCallback(req, res) {
 
-    const user = req.user
-    return res.status(200).json(user)
+//     const user = req.user
+//     return res.status(200).json(user)
+// }
+export async function googleCallback(req, res) {
+    try {
+        const author = req.user
+
+        const token = jwt.sign(
+            {
+                id: author._id,
+                email: author.email,
+                isAdmin: author.isAdmin
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: '24h'
+            }
+        )
+
+        return res.redirect(
+            `http://localhost:5173/login-success?token=${token}&isAdmin=${author.isAdmin}`
+        )
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        })
+    }
 }
